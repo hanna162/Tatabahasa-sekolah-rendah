@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Hebat Tatabahasa Bahasa Melayu
+</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    font-family:'Arial',sans-serif;
+}
+
+body{
+    margin:0;
+    background:#f7f9ff;
+    color:#333;
+}
+
+
+/* HEADER */
+
+.header{
+
+    background:linear-gradient(135deg,#5b7cff,#8f6cff);
+    color:white;
+    padding:20px;
+    text-align:center;
+    border-radius:0 0 25px 25px;
+
+}
+
+
+.header h1{
+    margin:5px;
+    font-size:28px;
+}
+
+
+.header p{
+    margin:5px;
+}
+
+
+/* MAIN CONTAINER */
+
+.container{
+
+    padding:20px;
+    padding-bottom:90px;
+
+}
+
+
+/* CARD */
+
+.card{
+
+    background:white;
+    padding:20px;
+    margin-bottom:15px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+}
+
+
+.card h2{
+
+    margin-top:0;
+
+}
+
+
+/* BUTTON */
+
+.btn{
+
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:#5b7cff;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    margin-top:10px;
+
+}
+
+
+.btn:hover{
+
+    opacity:.9;
+
+}
+
+
+
+/* TOPIC GRID */
+
+
+.topic-grid{
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+
+}
+
+
+.topic{
+
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    cursor:pointer;
+    box-shadow:0 5px 12px rgba(0,0,0,.08);
+
+}
+
+
+.topic:hover{
+
+    transform:scale(1.03);
+
+}
+
+
+/* QUIZ */
+
+.option{
+
+    background:#eef2ff;
+    padding:15px;
+    margin:10px 0;
+    border-radius:15px;
+    cursor:pointer;
+
+}
+
+
+.option:hover{
+
+    background:#dce5ff;
+
+}
+
+
+
+/* FOOTER */
+
+
+.footer{
+
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-around;
+    padding:12px;
+    box-shadow:0 -5px 15px rgba(0,0,0,.1);
+
+}
+
+
+.footer button{
+
+    border:none;
+    background:none;
+    font-size:14px;
+    cursor:pointer;
+
+}
+
+
+.footer span{
+
+    display:block;
+    font-size:22px;
+
+}
+
+
+/* HIDDEN PAGE */
+
+.page{
+
+    display:none;
+
+}
+
+
+.page.active{
+
+    display:block;
+
+}
+
+
+.badge{
+
+    font-size:40px;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+<h1>
+📚 Hebat Tatabahasa BM
+</h1>
+
+<p>
+Belajar Tatabahasa Dengan Seronok
+</p>
+
+</div>
+
+
+<div class="container">
+<!-- =========================
+     HALAMAN UTAMA
+========================= -->
+
+<div id="home" class="page active">
+
+
+<div class="card">
+
+<h2>
+👋 Selamat Datang!
+</h2>
+
+<p>
+Mari belajar tatabahasa Bahasa Melayu
+dengan cara yang menyeronokkan.
+</p>
+
+
+<button class="btn" onclick="showPage('topics')">
+
+🚀 Mula Belajar
+
+</button>
+
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+⭐ Kemajuan Anda
+</h2>
+
+<p id="homeProgress">
+
+Belum ada kuiz diselesaikan.
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<!-- =========================
+     HALAMAN TOPIK
+========================= -->
+
+
+<div id="topics" class="page">
+
+
+<div class="card">
+
+<h2>
+📚 Pilih Topik Tatabahasa
+</h2>
+
+<p>
+Pilih topik untuk belajar nota atau menjawab kuiz.
+</p>
+
+
+</div>
+
+
+
+<div class="topic-grid">
+
+
+<div class="topic" onclick="openTopic('kataNama')">
+
+📘
+<br>
+Kata Nama
+
+</div>
+
+
+
+<div class="topic" onclick="openTopic('kataKerja')">
+
+📗
+<br>
+Kata Kerja
+
+</div>
+
+
+
+<div class="topic" onclick="openTopic('kataAdjektif')">
+
+📙
+<br>
+Kata Adjektif
+
+</div>
+
+
+
+<div class="topic" onclick="openTopic('imbuhan')">
+
+📕
+<br>
+Imbuhan
+
+</div>
+
+
+
+<div class="topic" onclick="openTopic('penjodoh')">
+
+📒
+<br>
+Penjodoh Bilangan
+
+</div>
+
+
+
+<div class="topic" onclick="openTopic('ayat')">
+
+📔
+<br>
+Jenis Ayat
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- =========================
+     HALAMAN NOTA TOPIK
+========================= -->
+
+
+<div id="topicDetail" class="page">
+
+
+<div class="card">
+
+
+<h2 id="topicTitle">
+
+Topik
+
+</h2>
+
+
+<div id="topicContent">
+
+</div>
+
+
+
+<button class="btn" onclick="startQuiz()">
+
+📝 Mula Kuiz
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- =========================
+     HALAMAN KUIZ
+========================= -->
+
+
+<div id="quiz" class="page">
+
+
+<div class="card">
+
+
+<h2>
+🎯 Kuiz Tatabahasa
+</h2>
+
+
+<p id="questionNumber">
+
+</p>
+
+
+<h3 id="questionText">
+
+</h3>
+
+
+
+<div id="options">
+
+</div>
+
+
+
+<p id="quizResult">
+
+</p>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- =========================
+     HALAMAN PENCAPAIAN
+========================= -->
+
+
+<div id="achievement" class="page">
+
+
+<div class="card">
+
+
+<h2>
+🏆 Pencapaian
+</h2>
+
+
+<div class="badge">
+
+⭐
+
+</div>
+
+
+<p id="achievementText">
+
+Teruskan belajar untuk membuka pencapaian.
+
+</p>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- =========================
+     HALAMAN TETAPAN
+========================= -->
+
+
+<div id="settings" class="page">
+
+
+<div class="card">
+
+
+<h2>
+⚙ Tetapan
+</h2>
+
+
+<button class="btn" onclick="resetProgress()">
+
+🔄 Reset Kemajuan
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+</div>
+<!-- TAMAT CONTAINER -->
+
+
+
+
+
+<!-- =========================
+     FOOTER KEKAL
+========================= -->
+
+
+<div class="footer">
+
+
+<button onclick="showPage('home')">
+
+<span>🏠</span>
+
+Utama
+
+</button>
+
+
+
+<button onclick="showPage('topics')">
+
+<span>📚</span>
+
+Topik
+
+</button>
+
+
+
+<button onclick="showPage('achievement')">
+
+<span>🏆</span>
+
+Pencapaian
+
+</button>
+
+
+
+<button onclick="showPage('settings')">
+
+<span>⚙</span>
+
+Tetapan
+
+</button>
+
+
+
+</div>
+
+<script>
+
+
+// ===============================
+// DATABASE TOPIK
+// ===============================
+
+
+const topics = {
+
+
+kataNama:{
+
+title:"📘 Kata Nama",
+
+content:`
+
+<h3>Apa itu Kata Nama?</h3>
+
+<p>
+Kata nama ialah perkataan yang digunakan
+untuk menamakan orang, haiwan, benda dan tempat.
+</p>
+
+
+<h3>Jenis Kata Nama</h3>
+
+<ul>
+
+<li>👧 Kata Nama Am - murid, buku, sekolah</li>
+
+<li>👨 Kata Nama Khas - Ali, Malaysia, Kuala Lumpur</li>
+
+<li>🐱 Kata Nama Hidup - manusia dan haiwan</li>
+
+</ul>
+
+
+<h3>Contoh Ayat</h3>
+
+<p>
+Ali membaca buku di perpustakaan.
+</p>
+
+
+<h3>Tip Ingatan</h3>
+
+<p>
+Jika perkataan itu boleh diberi nama,
+kemungkinan besar ia ialah kata nama.
+</p>
+
+`
+
+},
+
+
+
+
+kataKerja:{
+
+title:"📗 Kata Kerja",
+
+content:`
+
+<h3>Apa itu Kata Kerja?</h3>
+
+<p>
+Kata kerja ialah perkataan yang menunjukkan
+perbuatan atau tindakan.
+</p>
+
+
+<h3>Contoh</h3>
+
+<ul>
+
+<li>🏃 berlari</li>
+
+<li>📖 membaca</li>
+
+<li>✍️ menulis</li>
+
+<li>🍽 makan</li>
+
+</ul>
+
+
+<h3>Contoh Ayat</h3>
+
+<p>
+Siti membaca buku cerita.
+</p>
+
+
+`
+
+},
+
+
+
+
+kataAdjektif:{
+
+title:"📙 Kata Adjektif",
+
+content:`
+
+<h3>Apa itu Kata Adjektif?</h3>
+
+<p>
+Kata adjektif ialah perkataan yang menerangkan
+sifat atau keadaan sesuatu.
+</p>
+
+
+<h3>Contoh</h3>
+
+<ul>
+
+<li>cantik</li>
+
+<li>tinggi</li>
+
+<li>rajin</li>
+
+<li>besar</li>
+
+</ul>
+
+
+<h3>Contoh Ayat</h3>
+
+<p>
+Rumah itu sangat besar.
+</p>
+
+`
+
+},
+
+
+
+
+imbuhan:{
+
+title:"📕 Imbuhan",
+
+content:`
+
+<h3>Apa itu Imbuhan?</h3>
+
+<p>
+Imbuhan ialah tambahan yang diberikan
+pada kata dasar untuk membentuk perkataan baharu.
+</p>
+
+
+<h3>Jenis Imbuhan</h3>
+
+<ul>
+
+<li>meN- : membaca</li>
+
+<li>ber- : berjalan</li>
+
+<li>ter- : tertidur</li>
+
+<li>peN- : pembaca</li>
+
+</ul>
+
+`
+
+},
+
+
+
+
+penjodoh:{
+
+title:"📒 Penjodoh Bilangan",
+
+content:`
+
+<h3>Apa itu Penjodoh Bilangan?</h3>
+
+<p>
+Penjodoh bilangan digunakan bersama kata bilangan
+untuk menunjukkan jumlah sesuatu benda.
+</p>
+
+
+<h3>Contoh</h3>
+
+<ul>
+
+<li>sebatang pensel</li>
+
+<li>sehelai baju</li>
+
+<li>seekor kucing</li>
+
+<li>sebuah buku</li>
+
+</ul>
+
+
+`
+
+},
+
+
+
+
+ayat:{
+
+title:"📔 Jenis Ayat",
+
+content:`
+
+<h3>Jenis Ayat Bahasa Melayu</h3>
+
+
+<ul>
+
+<li>Ayat penyata</li>
+
+<li>Ayat tanya</li>
+
+<li>Ayat perintah</li>
+
+<li>Ayat seruan</li>
+
+</ul>
+
+
+<h3>Contoh</h3>
+
+<p>
+Saya suka membaca buku.
+</p>
+
+
+`
+
+}
+
+
+};
+
+
+
+
+
+// ===============================
+// VARIABLE SISTEM
+// ===============================
+
+
+let currentTopic="";
+
+let currentQuestion=0;
+
+let score=0;
+
+
+
+
+
+// ===============================
+// SISTEM TUKAR HALAMAN
+// ===============================
+
+
+function showPage(page){
+
+
+let pages=document.querySelectorAll(".page");
+
+
+pages.forEach(function(item){
+
+item.classList.remove("active");
+
+});
+
+
+
+document.getElementById(page)
+.classList.add("active");
+
+
+}
+
+
+
+
+// ===============================
+// BUKA TOPIK
+// ===============================
+
+
+function openTopic(id){
+
+
+currentTopic=id;
+
+
+let topic=topics[id];
+
+
+document.getElementById("topicTitle")
+.innerHTML=topic.title;
+
+
+document.getElementById("topicContent")
+.innerHTML=topic.content;
+
+
+
+showPage("topicDetail");
+
+
+}
+
+
+
+
+
+// ===============================
+// RESET DATA
+// ===============================
+
+
+function resetProgress(){
+
+
+localStorage.clear();
+
+
+alert(
+"Progress telah direset."
+);
+
+
+location.reload();
+
+
+}
+
+
+
+</script>
+<script>
+
+
+// =====================================
+// BANK SOALAN
+// =====================================
+
+
+const questionBank = {
+
+
+kataNama:[
+
+{
+q:"Perkataan manakah ialah kata nama?",
+options:[
+"berlari",
+"cantik",
+"sekolah",
+"membaca"
+],
+answer:"sekolah",
+explain:"Sekolah ialah kata nama kerana merujuk tempat."
+},
+
+
+{
+q:"Ali membeli sebuah _____.",
+options:[
+"buku",
+"berjalan",
+"tinggi",
+"menulis"
+],
+answer:"buku",
+explain:"Buku ialah benda, jadi kata nama."
+},
+
+
+{
+q:"Yang manakah kata nama khas?",
+options:[
+"negara",
+"Malaysia",
+"sekolah",
+"murid"
+],
+answer:"Malaysia",
+explain:"Malaysia ialah nama khas bagi sebuah negara."
+}
+
+
+],
+
+
+
+kataKerja:[
+
+{
+q:"Pilih kata kerja.",
+options:[
+"cantik",
+"berlari",
+"tinggi",
+"buku"
+],
+answer:"berlari",
+explain:"Berlari menunjukkan perbuatan."
+},
+
+
+{
+q:"Siti _____ buku cerita.",
+options:[
+"membaca",
+"cantik",
+"besar",
+"sehelai"
+],
+answer:"membaca",
+explain:"Membaca ialah perbuatan."
+}
+
+
+],
+
+
+
+kataAdjektif:[
+
+{
+q:"Pilih kata adjektif.",
+options:[
+"besar",
+"lari",
+"buku",
+"makan"
+],
+answer:"besar",
+explain:"Besar menerangkan sifat sesuatu."
+},
+
+
+{
+q:"Rumah itu sangat ____.",
+options:[
+"cantik",
+"berjalan",
+"pensel",
+"sekolah"
+],
+answer:"cantik",
+explain:"Cantik ialah kata adjektif."
+}
+
+
+],
+
+
+
+imbuhan:[
+
+{
+q:"Apakah kata berimbuhan bagi kata dasar 'baca'?",
+options:[
+"membaca",
+"baca",
+"cantik",
+"buku"
+],
+answer:"membaca",
+explain:"MeN- + baca menjadi membaca."
+}
+
+
+],
+
+
+
+penjodoh:[
+
+{
+q:"Penjodoh bilangan yang sesuai untuk kasut ialah _____.",
+options:[
+"sepasang",
+"seekor",
+"sebatang",
+"sebiji"
+],
+answer:"sepasang",
+explain:"Kasut digunakan dengan penjodoh bilangan sepasang."
+}
+
+
+],
+
+
+
+ayat:[
+
+{
+q:"'Adakah kamu sudah makan?' ialah ayat ____.",
+options:[
+"tanya",
+"seruan",
+"penyata",
+"perintah"
+],
+answer:"tanya",
+explain:"Ayat tersebut bertujuan bertanya."
+}
+
+
+]
+
+
+};
+
+
+
+
+
+// =====================================
+// MULAKAN KUIZ
+// =====================================
+
+
+function startQuiz(){
+
+
+currentQuestion=0;
+
+score=0;
+
+
+showPage("quiz");
+
+
+loadQuestion();
+
+
+}
+
+
+
+
+
+// =====================================
+// PAPAR SOALAN
+// =====================================
+
+
+function loadQuestion(){
+
+
+let questions =
+questionBank[currentTopic];
+
+
+
+if(!questions ||
+questions.length===0){
+
+document.getElementById("questionText")
+.innerHTML=
+"Tiada soalan untuk topik ini.";
+
+return;
+
+}
+
+
+
+let q=questions[currentQuestion];
+
+
+
+document.getElementById("questionNumber")
+.innerHTML=
+"Soalan "+(currentQuestion+1)
++" / "
++questions.length;
+
+
+
+document.getElementById("questionText")
+.innerHTML=q.q;
+
+
+
+let html="";
+
+
+
+q.options.forEach(function(option){
+
+
+html += `
+
+<div class="option"
+onclick="checkAnswer('${option}')">
+
+${option}
+
+</div>
+
+`;
+
+
+});
+
+
+
+document.getElementById("options")
+.innerHTML=html;
+
+
+
+document.getElementById("quizResult")
+.innerHTML="";
+
+
+}
+
+
+
+
+
+// =====================================
+// SEMAK JAWAPAN
+// =====================================
+
+
+function checkAnswer(selected){
+
+
+let questions =
+questionBank[currentTopic];
+
+
+let q =
+questions[currentQuestion];
+
+
+
+if(selected===q.answer){
+
+
+score++;
+
+
+document.getElementById("quizResult")
+.innerHTML=
+
+"✅ Betul!<br>"+q.explain;
+
+
+}
+
+else{
+
+
+document.getElementById("quizResult")
+.innerHTML=
+
+"❌ Kurang tepat.<br>"
++q.explain;
+
+
+}
+
+
+
+
+setTimeout(function(){
+
+
+currentQuestion++;
+
+
+
+if(currentQuestion <
+questions.length){
+
+
+loadQuestion();
+
+
+}
+
+else{
+
+
+finishQuiz();
+
+
+}
+
+
+
+},1500);
+
+
+
+}
+
+
+
+
+
+
+// =====================================
+// TAMAT KUIZ
+// =====================================
+
+
+function finishQuiz(){
+
+
+let total =
+questionBank[currentTopic].length;
+
+
+
+let percent =
+Math.round((score/total)*100);
+
+
+
+localStorage.setItem(
+"lastScore",
+percent
+);
+
+
+
+document.getElementById("quizResult")
+.innerHTML=
+
+`
+
+<h2>
+🎉 Kuiz Tamat
+</h2>
+
+<p>
+Markah anda:
+${score}/${total}
+(${percent}%)
+</p>
+
+<button class="btn"
+onclick="showPage('home')">
+
+🏠 Kembali Utama
+
+</button>
+
+`;
+
+
+
+document.getElementById("homeProgress")
+.innerHTML=
+
+"Markah terakhir: "
++percent+"%";
+
+
+}
+
+
+
+</script>
+<script>
+
+
+// =====================================
+// ANTI-CRASH PROTECTION
+// =====================================
+
+
+window.onerror=function(
+message,
+source,
+line,
+column,
+error
+){
+
+
+console.log(
+"System Error Protected:",
+message
+);
+
+
+// Jangan biarkan aplikasi rosak
+
+return true;
+
+
+};
+
+
+
+
+// =====================================
+// LOAD DATA SEMASA BUKA APLIKASI
+// =====================================
+
+
+window.onload=function(){
+
+
+let saved =
+localStorage.getItem("lastScore");
+
+
+
+if(saved){
+
+
+document.getElementById(
+"homeProgress"
+).innerHTML=
+
+"Markah terakhir anda: "
++saved+"%";
+
+
+}
+
+
+
+};
+
+
+
+
+
+// =====================================
+// REGISTER SERVICE WORKER
+// =====================================
+
+
+if(
+"serviceWorker" in navigator
+){
+
+
+navigator.serviceWorker.register(
+"service-worker.js"
+)
+
+.then(function(){
+
+console.log(
+"Offline Engine Ready"
+);
+
+
+})
+
+.catch(function(error){
+
+console.log(error);
+
+});
+
+
+}
+
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
